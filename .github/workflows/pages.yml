@@ -20,6 +20,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - run: unzip -q MORU-GitHub-Pages.zip -d site
+      - name: Add Windows installer link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path('site/index.html')
+          source = page.read_text(encoding='utf-8')
+          card = """  <section class="card web">
+             <h2>Windows</h2>
+             <p>PC용 MORU 1.13.0 설치 프로그램입니다.</p>
+             <a class="button" href="https://github.com/A3STH3TIC5/moru-planner/releases/download/windows-v1.13.0/MORU-Setup-1.13.0.exe">Windows 설치 파일 받기</a>
+           </section>
+          """
+          marker = ' </div>\n <footer>'
+          assert source.count(marker) == 1
+          page.write_text(source.replace(marker, card + marker), encoding='utf-8')
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
