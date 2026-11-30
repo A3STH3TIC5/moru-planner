@@ -26,10 +26,11 @@ jobs:
           from pathlib import Path
           page = Path('site/index.html')
           source = page.read_text(encoding='utf-8')
+          source = source.replace('downloads/MORU-1.15.0.apk', 'https://github.com/A3STH3TIC5/moru-planner/releases/download/v1.15.0/MORU-1.15.0.apk')
           card = """  <section class="card web">
              <h2>Windows</h2>
-             <p>PC용 MORU 1.14.1 설치 프로그램입니다.</p>
-             <a class="button" href="https://github.com/A3STH3TIC5/moru-planner/releases/download/windows-v1.14.1/MORU-Setup-1.14.1.exe">Windows 설치 파일 받기</a>
+             <p>PC용 MORU 1.15.0 설치 프로그램입니다.</p>
+             <a class="button" href="https://github.com/A3STH3TIC5/moru-planner/releases/download/v1.15.0/MORU-Setup-1.15.0.exe">Windows 설치 파일 받기</a>
            </section>
           """
           marker = ' </div>\n <footer>'
